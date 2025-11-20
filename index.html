@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racel Ann Mae De Luna - Data Analyst Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .skill-bar {
+            height: 6px;
+            border-radius: 3px;
+            transition: width 0.8s ease-in-out;
+        }
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .company-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+        .cert-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .university-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+        .messaging-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* PDF Optimization Styles */
+        @media print {
+            body { 
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+                margin: 0;
+                padding: 0;
+                font-size: 12px;
+                line-height: 1.3;
+            }
+            .container {
+                max-width: none;
+                margin: 0;
+                padding: 0 10px;
+            }
+            .py-12 { padding-top: 2rem; padding-bottom: 2rem; }
+            .py-8 { padding-top: 1rem; padding-bottom: 1rem; }
+            .py-6 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+            .mb-12 { margin-bottom: 1.5rem; }
+            .mb-8 { margin-bottom: 1rem; }
+            .mb-6 { margin-bottom: 0.75rem; }
+            .mb-4 { margin-bottom: 0.5rem; }
+            .p-6 { padding: 1rem; }
+            .p-4 { padding: 0.75rem; }
+            .gap-8 { gap: 1rem; }
+            .gap-6 { gap: 0.75rem; }
+            .project-card:hover {
+                transform: none;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            .text-5xl { font-size: 2rem; }
+            .text-3xl { font-size: 1.5rem; }
+            .text-2xl { font-size: 1.25rem; }
+            .text-xl { font-size: 1.1rem; }
+            .text-lg { font-size: 1rem; }
+        }
+        
+        /* Compact Layout for PDF */
+        @media print {
+            section { page-break-inside: avoid; }
+            .grid { display: grid; gap: 0.5rem; }
+            .space-y-4 > * + * { margin-top: 0.5rem; }
+            .space-y-3 > * + * { margin-top: 0.25rem; }
+            .space-y-2 > * + * { margin-top: 0.25rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header Section -->
+    <header class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">Racel Ann Mae T. De Luna</h1>
+            <p class="text-xl mb-6">Data Analyst & Business Intelligence Specialist</p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-envelope"></i>
+                    <span>dracelannmae@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-phone"></i>
+                    <span>+63 939 902 1200</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="https://www.linkedin.com/in/racel-ann-mae-de-luna-a718a32b4/" target="_blank" class="text-white hover:text-gray-200">LinkedIn</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/639399021200" target="_blank" class="text-white hover:text-gray-200">WhatsApp</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-telegram"></i>
+                    <a href="https://t.me/639399021200" target="_blank" class="text-white hover:text-gray-200">Telegram</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-viber"></i>
+                    <span>Viber: +63 939 902 1200</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-microsoft"></i>
+                    <span>Teams: dracelannmae@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-6">
+        <!-- Professional Summary -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-4 text-center">Professional Summary</h2>
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <p class="text-base leading-relaxed">
+                    Detail-oriented and analytical Data Analyst with hands-on experience in collecting, cleaning and interpreting data to support business decisions. Proficient in Microsoft Excel, SQL, and data visualization tools like Power BI. Skilled at transforming raw data into meaningful insights that help drive performance and strategy. Experienced in web development, e-commerce management, and multi-platform customer support. Committed to accuracy, efficiency, and continuous learning.
+                </p>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- MyGems.biz Project -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="gradient-bg p-3 text-white">
+                        <h3 class="text-lg font-bold mb-2">MyGems.biz E-commerce Platform</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">Wix Studio</span>
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">E-commerce</span>
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">Web Development</span>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <p class="text-gray-600 mb-2 text-sm">
+                            Professional e-commerce website featuring jewelry and gems, built with Wix Studio. Demonstrates web development skills, business management, and digital marketing implementation.
+                        </p>
+                        <div class="mb-2">
+                            <h4 class="font-semibold mb-1 text-sm">Key Features:</h4>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1 text-xs">
+                                <li>Responsive e-commerce design</li>
+                                <li>Product catalog management</li>
+                                <li>Customer engagement optimization</li>
+                                <li>Custom domain implementation</li>
+                            </ul>
+                        </div>
+                        <a href="https://mygems.biz" target="_blank" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Visit Website</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Excel Dashboard Project -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-green-600 p-3 text-white">
+                        <h3 class="text-lg font-bold mb-2">Advanced Excel Analytics Dashboards</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">Excel Advanced</span>
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">Data Visualization</span>
+                            <span class="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs">Business Intelligence</span>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <p class="text-gray-600 mb-2 text-sm">
+                            Collection of five comprehensive analytics dashboards showcasing advanced Excel techniques, data modeling, and visualization expertise across multiple industries.
+                        </p>
+                        <div class="mb-2">
+                            <h4 class="font-semibold mb-1 text-sm">Dashboard Portfolio:</h4>
+                            <div class="space-y-1 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-chart-bar text-blue-500"></i>
+                                    <span>Global Superstore Sales Performance</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-heartbeat text-red-500"></i>
+                                    <span>Healthcare Data Performance</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-users text-purple-500"></i>
+                                    <span>HR Analytics - Enrollee Profile Insights</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-play text-red-600"></i>
+                                    <span>Netflix Content Overview</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-shopping-cart text-green-500"></i>
+                                    <span>Sales Data Performance Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1kf6i1zQd58vSsJk--3zeVRk8_sqQaef7?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-green-600 hover:text-green-800 text-sm">
+                            <i class="fas fa-folder-open"></i>
+                            <span>View All Dashboards</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Technical Skills</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Data Analysis & Visualization -->
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <h3 class="text-lg font-bold mb-3 text-blue-600">
+                        <i class="fas fa-chart-line mr-2"></i>Data Analysis & Visualization
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Microsoft Excel</span>
+                                <span class="text-blue-600 font-semibold text-sm">95%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full">
+                                <div class="skill-bar bg-blue-600" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Power BI</span>
+                                <span class="text-blue-600 font-semibold text-sm">90%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full">
+                                <div class="skill-bar bg-blue-600" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">SQL</span>
+                                <span class="text-blue-600 font-semibold text-sm">85%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full">
+                                <div class="skill-bar bg-blue-600" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Python</span>
+                                <span class="text-blue-600 font-semibold text-sm">80%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full">
+                                <div class="skill-bar bg-blue-600" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Microsoft & Office Suite -->
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <h3 class="text-lg font-bold mb-3 text-orange-600">
+                        <i class="fab fa-microsoft mr-2"></i>Microsoft Ecosystem
+                    </h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fab fa-microsoft text-blue-500"></i>
+                            <span>Microsoft 365 Suite</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-file-word text-blue-600"></i>
+                            <span>Word</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-file-powerpoint text-orange-600"></i>
+                            <span>PowerPoint</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-users text-purple-600"></i>
+                            <span>Teams</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-cloud text-blue-400"></i>
+                            <span>OneDrive</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-bullhorn text-blue-500"></i>
+                            <span>Microsoft Advertising Platform</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Workspace & Web Development -->
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <h3 class="text-lg font-bold mb-3 text-green-600">
+                        <i class="fab fa-google mr-2"></i>Google Workspace & Web Dev
+                    </h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-file-alt text-blue-500"></i>
+                            <span>Google Docs</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-table text-green-600"></i>
+                            <span>Google Sheets</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-presentation text-yellow-600"></i>
+                            <span>Google Slides</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fab fa-google-drive text-blue-400"></i>
+                            <span>Google Drive</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-code text-purple-600"></i>
+                            <span>Wix Studio</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-shopping-cart text-green-500"></i>
+                            <span>E-commerce Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remote Experience -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Remote Experience</h2>
+            
+            <!-- Data Entry and Business Operations Support -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-600">Data Entry and Business Operations Support</h3>
+                        <p class="text-base font-semibold">Gaming Industry - International</p>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">Virtual Assistant</p>
+                        <p>Remote</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Perform daily credit checking within accounts and log results into the dashboard</li>
+                    <li>Enter and maintain accurate records in spreadsheets and internal systems</li>
+                    <li>Check and verify digital transactions and record details</li>
+                    <li>Supply structured data for management to use in reporting and analysis</li>
+                    <li>Conduct internal checks to ensure accuracy and consistency</li>
+                    <li>Assist with bookkeeping-related tasks such as expense tracking and reconciliations</li>
+                    <li>Supported other operational and administrative tasks as assigned</li>
+                </ul>
+            </div>
+
+            <!-- Microsoft Excel Specialist -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-green-600">Microsoft Excel Specialist</h3>
+                        <p class="text-base font-semibold">AI Industry - International</p>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">Freelance</p>
+                        <p>Remote</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Designed and maintained interactive Excel dashboards to support AI model training</li>
+                    <li>Annotated datasets and documented processes to ensure accurate AI model training</li>
+                    <li>Created formulas, pivot tables and macros to streamline data processing and reporting</li>
+                    <li>Collaborated with cross-functional teams to translate business requirements into actionable Excel solutions</li>
+                    <li>Conducted data visualization and quality checks to maintain high accuracy for AI model inputs</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Professional Experience</h2>
+            
+            <!-- Current Role -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-600">Data Analyst</h3>
+                        <p class="text-base font-semibold">Square & Level Construction Inc. – Philippines</p>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">October 2023 – June 2025</p>
+                        <p>Remote</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Promoted from Administrative Specialist for taking initiative in reporting and analytics</li>
+                    <li>Develop dashboards and reports using Microsoft Excel, Power BI and SQL to support budgeting, scheduling and resource planning</li>
+                    <li>Track costs, analyze performance and streamline workflows through automation</li>
+                    <li>Collaborate with project teams to deliver timely, data-driven insights that reduce delays and optimize operations</li>
+                </ul>
+            </div>
+
+            <!-- Administrative Specialist -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-green-600">Administrative Specialist</h3>
+                        <p class="text-base font-semibold">Square & Level Construction Inc. – Philippines</p>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">June 2022 – October 2023</p>
+                        <p>Hybrid</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Supported project managers and engineers by managing documentation, coordinating logistics and maintaining accurate records</li>
+                    <li>Created Microsoft Excel reports for expenses tracking, inventory and project updates</li>
+                    <li>Acted as a communication bridge between teams and vendors</li>
+                </ul>
+            </div>
+
+            <!-- Real Time Analyst -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div class="flex items-center gap-3 mb-2">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.16Nd-OpnE_8Iv53a_IfFmwHaFJ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Majorel Corporation" class="company-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-purple-600">Real Time Analyst</h3>
+                            <p class="text-base font-semibold">Majorel Corporation – Philippines</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">January 2022 – June 2022</p>
+                        <p>Onsite</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                    <div class="flex items-center gap-2 bg-blue-50 px-2 py-1 rounded-lg">
+                        <i class="fas fa-bullhorn text-blue-600"></i>
+                        <span class="font-semibold text-blue-700 text-xs">Microsoft Advertising Account</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-orange-50 px-2 py-1 rounded-lg">
+                        <i class="fas fa-car text-orange-600"></i>
+                        <span class="font-semibold text-orange-700 text-xs">DiDi Global Account</span>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Monitored live operations for Microsoft Advertising and DiDi accounts to ensure optimal staffing and service level adherence</li>
+                    <li>Tracked real-time agent activity, handled scheduling exceptions and provided alerts on KPI risks</li>
+                    <li>Collaborated with workforce teams and prepared daily performance reports to support decision-making</li>
+                    <li>Strengthened ability to interpret real-time data and respond quickly to operational needs</li>
+                </ul>
+            </div>
+
+            <!-- Customer Service Representative -->
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div class="flex items-center gap-3 mb-2">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.16Nd-OpnE_8Iv53a_IfFmwHaFJ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Majorel Corporation" class="company-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-600">Customer Service Representative</h3>
+                            <p class="text-base font-semibold">Majorel Corporation – Philippines</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">August 2019 – January 2022</p>
+                        <p>Onsite</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 mb-3 bg-blue-50 px-2 py-1 rounded-lg inline-flex">
+                    <i class="fas fa-bullhorn text-blue-600"></i>
+                    <span class="font-semibold text-blue-700 text-xs">Microsoft Advertising Account Specialist</span>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm">
+                    <li>Provided multi-channel support (calls, chat, email) for Microsoft Advertising clients, resolving account and campaign issues efficiently</li>
+                    <li>Assisted with account management, billing inquiries and campaign optimization</li>
+                    <li>Communicated clearly and empathetically to ensure high customer satisfaction and loyalty</li>
+                    <li>Resolved technical and account problems promptly, consistently meeting SLA targets</li>
+                    <li>Accurately documented cases and escalated complex issues when necessary</li>
+                    <li>Consistently exceeded KPIs in quality, responsiveness and customer experience</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Education</h2>
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div class="flex items-center gap-4 mb-2">
+                        <img src="https://preview.redd.it/4oi4k7tmi56z.png?auto=webp&s=827ade36a4ab719c3980cbaeab4c60f547a41ae1" alt="Mapua University" class="university-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-600">Masters in Information Technology</h3>
+                            <p class="text-base font-semibold">Mapua University – Philippines</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-bold text-gray-800 mb-2 text-sm">Individual Research Paper and Case Study</h4>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>1.</strong> Designing an Edge Computing Network for Retail Analytics</p>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>2.</strong> AI-Enhanced Security in Advanced Healthcare Database Systems: A Simulation Study of Patient Data Protection</p>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>3.</strong> Data Warehouse Design for Global Retail Chain</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8">
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                    <div class="flex items-center gap-4 mb-2">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMKN5iBescHAVyGGEnahosshGpoJrJRaFAcQ&s" alt="Pamantasan ng Lungsod ng Marikina" class="university-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-600">Bachelor of Science in Information Technology</h3>
+                            <p class="text-base font-semibold">Pamantasan ng Lungsod ng Marikina – Philippines</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-600 md:text-right text-sm">
+                        <p class="font-semibold">July 2015 – April 2019</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-bold text-gray-800 mb-2 text-sm">Thesis/Capstone Project:</h4>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>Title:</strong> Automated Payroll and Attendance Monitoring System</p>
+                    <p class="text-gray-700 mb-2 text-sm"><strong>Role:</strong> Project Developer, Project Manager and Research Analyst</p>
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2 text-sm">Technologies Used:</h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">VBA.NET</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">MySQL</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Microsoft Excel</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Biometrics Scanner Integration</span>
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs">Automated Report Generation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Training -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Additional Training</h2>
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                <div class="flex items-center gap-4 mb-2">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrwGvb-M0zTcGhYEiDZjrUBjZWy__f_nDUYg&s" alt="ExcelHelpline Logo" class="cert-logo">
+                    <div>
+                        <h3 class="text-xl font-bold text-green-600">Full Stack Data Analytics</h3>
+                        <p class="text-base font-semibold">ExcelHelpline – Philippines</p>
+                    </div>
+                </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-bold text-gray-800 mb-2 text-sm">Coverage:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Microsoft Excel Advanced</span>
+                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Power BI</span>
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">SQL</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Python</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Certifications</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI83lFHtsC-Mza_2Touu71-VMN5U4yHt9LNg&s" alt="PHILPMA Logo" class="cert-logo">
+                        <h3 class="text-lg font-bold">Certified Project Manager</h3>
+                    </div>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>Issuing Organization:</strong> Philippine Project Managers Association</p>
+                    <p class="text-gray-600 mb-2 text-sm"><strong>Date:</strong> December 2024</p>
+                    <a href="https://philpma.org/tutor-certificate?cert_hash=510b878c0ef219d3" target="_blank" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Verify Certificate</span>
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5I8k3og6J5eSNztC1J6oqCMHmblU13uO3sA&s" alt="Thinksafe Logo" class="cert-logo">
+                        <h3 class="text-lg font-bold">Construction Occupational Safety and Health Training II</h3>
+                    </div>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>Issuing Organization:</strong> Thinksafe Training Consultancy And Services Corp.</p>
+                    <p class="text-gray-600 mb-2 text-sm"><strong>Date:</strong> April 2025</p>
+                    <a href="https://drive.google.com/file/d/17ojyQYNUmL3RAAU0GzJ94GHp7SdGLRgR/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-orange-600 hover:text-orange-800 text-sm">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>View Certificate</span>
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://e7.pngegg.com/pngimages/117/828/png-clipart-using-quickbooks-intuit-accounting-software-app-store-button-company-text-thumbnail.png" alt="Thinksafe Logo" class="cert-logo">
+                        <h3 class="text-lg font-bold">Certified QuickBooks Online Accountant</h3>
+                    </div>
+                    <p class="text-gray-700 mb-1 text-sm"><strong>Issuing Organization:</strong> Intuit QuickBooks</p>
+                    <p class="text-gray-600 mb-2 text-sm"><strong>Date:</strong> October 2025</p>
+                    <a href="https://drive.google.com/file/d/1d8Pii-BBT1bQKBUDxC4S2ui5Fy979yrv/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-orange-600 hover:text-orange-800 text-sm">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>View Certificate</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="text-center mb-6">
+            <div class="gradient-bg rounded-lg p-6 text-white">
+                <h2 class="text-2xl font-bold mb-3">Let's Transform Data Into Insights Together</h2>
+                <p class="text-lg mb-4">Ready to leverage data-driven solutions for your business success</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="mailto:dracelannmae@gmail.com" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 text-sm">
+                        <i class="fas fa-envelope mr-2"></i>Send Email
+                    </a>
+                    <a href="tel:+639399021200" class="border-2 border-white text-white px-4 py-2 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300 text-sm">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-4 text-center">
+        <p class="text-sm">&copy; 2024 Racel Ann Mae T. De Luna. All rights reserved.</p>
+        <p class="text-gray-400 mt-1 text-xs">Data Analyst | Business Intelligence Specialist | Web Developer</p>
+    </footer>
+
+    <script>
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0%';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 100);
+                    }
+                });
+            });
+
+            skillBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', animateSkillBars);
+    </script>
+</body>
+</html>
